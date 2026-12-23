@@ -17,7 +17,7 @@ class DocumentLibrary extends AbstractBlock {
 		add_action( 'rest_api_init', array( $this, 'register_rest_routes' ) );
 		add_action( 'fbdl_enqueue_frontend', array( $this, 'enqueue_frontend_assets' ) );
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_frontend_assets' ) );
-		
+
 		add_filter( 'as3cf_object_meta', array( $this, 'force_download_as3cf' ), 10, 4 );
 	}
 
@@ -25,7 +25,7 @@ class DocumentLibrary extends AbstractBlock {
 		if ( strpos( $file, 'filebird-document-library.php' ) !== false ) {
 			$new_links = array(
 				'doc'     => '<a href="https://ninjateam.gitbook.io/filebird/filebird-document-library" target="_blank">' . __( 'Documentation', 'filebird-dl' ) . '</a>',
-				'support' => '<a href=https://ninjateam.org/support/" target="_blank">' . __( 'Support', 'filebird-dl' ) . '</a>',
+				'support' => '<a href="https://ninjateam.org/support/" target="_blank">' . __( 'Support', 'filebird-dl' ) . '</a>',
 			);
 
 			$links = array_merge( $links, $new_links );
@@ -52,7 +52,7 @@ class DocumentLibrary extends AbstractBlock {
 				'type'    => 'object',
 				'default' => array(
 					'pagination'     => array(
-						'current' => 2,
+						'current' => 1,
 						'limit'   => 10,
 					),
 					'search'         => '',
@@ -314,17 +314,25 @@ class DocumentLibrary extends AbstractBlock {
 			);
 		}
 
-		$is_user_logged_in = is_user_logged_in();
+		if ( ! is_array( $selectedFolders ) ) {
+			$selectedFolders = array( $selectedFolders );
+		}
+
+		$can_use_raw_ids = current_user_can( 'upload_files' );
 
 		remove_all_filters('pre_get_posts');
 
 		$where_arr   = array( '1 = 1' );
-		$ids         = array_map( function( $id ) use( $is_user_logged_in ) {
-			if( is_numeric( $id ) && $is_user_logged_in ) {
-				return intval( $id );
-			} else {
-				return intval( Helpers::decrypt( $id ) );
+		$ids         = array_map( function( $id ) use( $can_use_raw_ids ) {
+			if ( ! is_scalar( $id ) ) {
+				return 0;
 			}
+			$id = (string) $id;
+			if ( $can_use_raw_ids && ctype_digit( $id ) ) {
+				return intval( $id );
+			}
+			$decrypted = Helpers::decrypt( $id );
+			return ( is_string( $decrypted ) && ctype_digit( $decrypted ) ) ? intval( $decrypted ) : 0;
 		}, $selectedFolders);
 		$ids = array_filter( $ids, function( $id ){
 			return $id > 0;

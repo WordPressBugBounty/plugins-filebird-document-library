@@ -4,7 +4,7 @@ Donate link: https://1.envato.market/document-library-wordpress
 Tags: elementor, documents, file list, pdf viewer, file
 Requires at least: 5.0
 Tested up to: 7.2
-Stable tag: 3.1.2
+Stable tag: 3.1.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Create WordPress document library using FileBird and Gutenberg or any WordPress 
 
 == Description ==
 
-**FileBird Document Library** is a lightweight plugin that helps you create and publish document galleries using **Gutenberg** and **FileBird folders**. It offers two layout styles and supports multiple document categories. 
+**FileBird Document Library** is a lightweight plugin that helps you create and publish document galleries using **Gutenberg** and **FileBird folders**. It offers two layout styles and supports multiple document categories.
 
 📌 [Free vs Pro](https://ninjateam.gitbook.io/filebird/addons/filebird-document-library/free-vs-pro) | [Quick Demo](https://media-folder.ninjateam.org/media-folder-manager-for-wordpress/document-library/)
 
@@ -22,7 +22,7 @@ Create WordPress document library using FileBird and Gutenberg or any WordPress 
 
 ###⚡️ FEATURES
 
-Thanks to [FileBird plugin](https://1.envato.market/FileBird-Pro-Media-Library), which has an amazing folder structure for organizing your files, you can make those FileBird folders work as your **document categories**. 
+Thanks to [FileBird plugin](https://1.envato.market/FileBird-Pro-Media-Library), which has an amazing folder structure for organizing your files, you can make those FileBird folders work as your **document categories**.
 
 Once you [categorize document files into folders](https://ninjateam.org/how-to-organize-your-wordpress-media-library/), they are ready for preview and showcase on your WordPress site!
 
@@ -57,7 +57,7 @@ The [FileBird Document Library Pro](https://1.envato.market/document-library-pro
 
 - Show multi-level folders in the folder tree
 - Show breadcrumb and nested folders for better navigation
-- Customizable search scope 
+- Customizable search scope
 - Sidebar folder tree navigation
 - Extra metadata columns (YouTube, external links, etc.)
 - Custom folder icons
@@ -107,6 +107,10 @@ Happy Library-ing! 😍
 4. Document library published in List layout
 
 == Changelog ==
+
+= Dec 23, 2026 – Version 3.1.3 =
+- Fixed: Logged-in users without upload permission could list files in folders not published in a document library
+- Fixed: Folder picker not loading on sites using plain permalinks
 
 = Dec 9, 2026 – Version 3.1.2 =
 - Added: Sort button in the folder picker of the block editor and the shortcode generator, to list folders in FileBird's order or by name (A-Z, Z-A)
@@ -169,7 +173,7 @@ Happy Library-ing! 😍
 - Added: New library type setting
 - Added: New search scope
 - Improved: Modify Nested Folder & Breadcrumb base on library type (PRO)
-- Fixed: Some small CSS conflict 
+- Fixed: Some small CSS conflict
 - Updated: POT files
 
 = Oct 16, 2023 – Version 1.9 =
@@ -186,11 +190,11 @@ Happy Library-ing! 😍
 - Added: Display Additional content (Caption, Description) (PRO)
 - Added: Popup Preview (PRO)
 - Improved: Performance
-- Improved: Pot file 
+- Improved: Pot file
 - Improved: Cover code into Typescript
 - Improved: Gutenberg block
 - Fixed: Cursor pointer when hovered
-- Fixed: Icon search 
+- Fixed: Icon search
 - Fixed: Border focus search box
 - Fixed: UI/CSS
 - Fixed: Conflict query with Enerzee Theme
